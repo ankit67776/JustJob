@@ -30,7 +30,7 @@ from .apply.forms import target as apply_target
 from .db import DB, REFILTER_PENDING, SHOWABLE, STATUSES, score_sql
 from .sources import ATS, DISPLAY, source_label
 from .text import now_iso
-from .ui import CSS, e, monogram, top_bar
+from .ui import CSS, e, linkedin_company, monogram, top_bar
 
 log = logging.getLogger(__name__)
 
@@ -209,6 +209,9 @@ def render_job(r, interactive: bool, new_since: str | None = None) -> str:
         title += '<span class="new">New</span>'
 
     meta = [f'<span class="company">{e(r["company"])}</span>']
+    if r["company"]:
+        meta.append(f'<a class="li" href="{e(linkedin_company(r["company"]))}" target="_blank" rel="noopener" '
+                    f'title="Find {e(r["company"])} on LinkedIn">LinkedIn</a>')
     if r["location"] and not (r["remote"] and _JUST_REMOTE.fullmatch(r["location"])):
         meta.append(f"<span>{e(r['location'][:90])}</span>")
     if r["remote"]:

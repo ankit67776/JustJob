@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import re
+import urllib.parse
 import zlib
 
 e = html.escape
@@ -106,6 +107,8 @@ a { color:inherit; }
 .meta .company { color:var(--ink); font-weight:500; }
 .meta .remote { color:var(--jade-ink); font-weight:600; }
 .meta .src { color:var(--faint); }
+.meta .li { color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line); }
+.meta .li:hover { color:var(--jade-ink); border-bottom-color:var(--jade); }
 .why { margin:8px 0 0; color:var(--muted); font-size:13px; max-width:72ch; }
 .skills { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:8px; font-size:12px; }
 .skills .lead { color:var(--faint); margin-right:2px; }
@@ -480,3 +483,9 @@ def monogram(company: str) -> tuple[str, int]:
     words = re.findall(r"[A-Za-z0-9]+", company) or ["?"]
     letters = (words[0][0] + (words[1][0] if len(words) > 1 else words[0][1:2])).upper()
     return letters, zlib.crc32(company.lower().encode()) % 360
+
+
+def linkedin_company(company: str) -> str:
+    """LinkedIn's company search for this name. The company's own page would need its LinkedIn slug,
+    which no job source gives; the search finds it as the first result almost every time."""
+    return "https://www.linkedin.com/search/results/companies/?" + urllib.parse.urlencode({"keywords": company.strip()})

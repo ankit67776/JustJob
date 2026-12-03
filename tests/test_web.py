@@ -104,6 +104,7 @@ class DashboardTests(unittest.TestCase):
         page = self.page()
         self.assertIn('class="posted fresh" title="Posted', page)
         self.assertIn('<span class="skill">python</span>', page)
+        self.assertIn('href="https://www.linkedin.com/search/results/companies/?keywords=', page)
         self.assertIn("Experience not stated", page)
 
     def test_applied_tab_keeps_closed_postings(self):

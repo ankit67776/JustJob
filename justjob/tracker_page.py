@@ -5,7 +5,7 @@ import urllib.parse
 from datetime import date, datetime
 
 from . import tracker as T
-from .ui import CSS, e, monogram, top_bar
+from .ui import CSS, e, linkedin_company, monogram, top_bar
 
 JS = """
 const post = (path, data) => fetch(path, {method: 'POST', body: new URLSearchParams(data)});
@@ -183,6 +183,9 @@ def timeline(events: list[dict]) -> str:
 def render_job(row: dict, events: list[dict], now: str, has_application: bool) -> str:
     stage = row["stage"] or "applied"
     links = (f'<a class="btn" href="{e(row["url"])}" target="_blank" rel="noopener">Open posting</a>' if row["url"] else "")
+    if row["company"]:
+        links += (f'<a class="btn" href="{e(linkedin_company(row["company"]))}" target="_blank" rel="noopener">'
+                  "Company on LinkedIn</a>")
     if has_application:
         links += f'<a class="btn" href="/apply?{e(urllib.parse.urlencode({"job": row["id"]}))}">Form answers</a>'
     meta = "".join(f"<span>{e(x)}</span>" for x in (row["company"], row["location"], T.where_from(row)) if x)
